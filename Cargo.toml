@@ -107,7 +107,7 @@ hyper-util = { version = "0.1.21", default-features = false, features = ["tokio"
 tower = { version = "0.5", default-features = false, features = ["util"] }
 # Passkeys. 0.6.1-dev (30/04/2026) plutôt que 0.5.5 : RustCrypto (crypto-glue) au lieu d'OpenSSL,
 # rien de natif à installer sous Windows ni dans l'image distroless. Version exacte (pré-version).
-webauthn-rs = { version = "=0.6.2", default-features = false, features = ["conditional-ui"] }
+webauthn-rs = { version = "=0.6.3", default-features = false, features = ["conditional-ui"] }
 
 [workspace.lints.rust]
 unsafe_code = "deny"
