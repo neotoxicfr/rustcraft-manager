@@ -258,6 +258,14 @@ impl Drop for Sink {
     }
 }
 
+/// rustls sur ring, déjà employé pour le chiffrement de la base ; le fournisseur se pose une fois.
+/// rustls 0.23.48 le déprécie parce que ring n'a pas d'échange de clés post-quantique ; aws-lc-rs
+/// en a un, mais ajouterait une seconde bibliothèque native à compiler.
+#[allow(deprecated)]
+pub(crate) fn install_tls_provider() {
+    let _ = rustls::crypto::ring::default_provider().install_default();
+}
+
 /// Client HTTP des téléchargements (un seul, partagé).
 #[derive(Clone)]
 pub struct Http {
@@ -266,8 +274,7 @@ pub struct Http {
 
 impl Http {
     pub fn new() -> Http {
-        // rustls sur ring (rien de natif à compiler) ; le fournisseur se pose une fois.
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        install_tls_provider();
         let policy = reqwest::redirect::Policy::custom(|attempt| {
             if attempt.previous().len() >= 5 {
                 attempt.error("trop de redirections")

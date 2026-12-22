@@ -10,18 +10,6 @@ ignore = [
     # tirée par leptos (interface wasm), rien à l'exécution côté serveur. À retirer quand leptos
     # en change (cargo tree -i paste dans web/).
     { id = "RUSTSEC-2024-0436", reason = "macro de compilation de leptos, sans faille connue" },
-    # `rsa` (attaque « Marvin ») : canal temporel sur le DÉCHIFFREMENT RSA avec une clé privée.
-    # Tiré par crypto-glue (webauthn-rs) pour VÉRIFIER des signatures RS256 de passkeys avec une
-    # clé publique : aucune clé privée RSA, aucun déchiffrement ici. Pas de version corrigée.
-    { id = "RUSTSEC-2023-0071", reason = "vérification de signatures seulement, aucune clé privée RSA" },
-    # `crypto-bigint` 0.5.5 (avis du 24/10/2026) : branches dépendant des valeurs dans des
-    # opérations censées être à temps constant ; fuite possible quand les entiers sont SECRETS.
-    # Tiré par elliptic-curve 0.13 (crypto-glue, webauthn-rs) pour VÉRIFIER des signatures
-    # ES256/384/512 de passkeys avec une clé publique : aucune clé privée côté serveur (la
-    # signature de p256 ne sert qu'aux tests). Correctif en 0.7.6, inatteignable tant
-    # qu'elliptic-curve reste en 0.13 (cargo tree -i crypto-bigint@0.5.5) : à retirer à la
-    # montée de webauthn-rs.
-    { id = "RUSTSEC-2026-0387", reason = "vérification de signatures seulement, aucun secret" },
 ]
 
 [licenses]

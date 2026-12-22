@@ -43,7 +43,7 @@ webauthn-rs = { workspace = true }
 # de Java et lecture des jars (zip, tar.gz), somme MD5 de Purpur (seule fournie par son API),
 # CPU et mémoire des processus serveurs.
 reqwest = { version = "0.13.5", default-features = false, features = ["rustls-no-provider"] }
-rustls = { version = "0.23.40", default-features = false, features = ["ring", "std", "tls12"] }
+rustls = { version = "0.23.48", default-features = false, features = ["ring", "std", "tls12"] }
 zip = { version = "9.0.5", default-features = false, features = ["deflate-flate2-zlib-rs"] }
 tar = "0.4.46"
 flate2 = { workspace = true }
@@ -53,7 +53,7 @@ md-5 = "0.11.0"
 futures-core = { version = "0.3.34", default-features = false }
 http-body-util = "0.1.5"
 sysinfo = { version = "0.40.3", default-features = false, features = ["system", "disk"] }
-saphyr-parser = { version = "0.3.4", default-features = false }
+saphyr-parser = { version = "0.4.1", default-features = false }
 toml_edit = { version = "0.25.17", default-features = false, features = ["parse", "display"] }
 
 [target.'cfg(windows)'.dependencies]
@@ -93,7 +93,7 @@ serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "tokio", "ws", "query"] }
 tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "net", "signal", "sync", "time", "process", "io-util", "fs"] }
-rusqlite = { version = "0.43.0", features = ["bundled"] }
+rusqlite = { version = "0.44.0", features = ["bundled"] }
 argon2 = "0.6.0"
 qrcode = { version = "0.15.0", default-features = false, features = ["svg"] }
 toml = { version = "1.1.8", default-features = false, features = ["parse", "serde"] }
@@ -102,12 +102,12 @@ base64 = "0.23.1"
 flate2 = { version = "1.1.10", default-features = false, features = ["zlib-rs"] }
 tracing = "0.1"
 tracing-subscriber = { version = "0.3", default-features = false, features = ["fmt", "std", "ansi"] }
-hyper = { version = "1.12", default-features = false, features = ["server", "http1"] }
+hyper = { version = "1.13", default-features = false, features = ["server", "http1"] }
 hyper-util = { version = "0.1.21", default-features = false, features = ["tokio"] }
 tower = { version = "0.5", default-features = false, features = ["util"] }
 # Passkeys. 0.6.1-dev (30/04/2026) plutôt que 0.5.5 : RustCrypto (crypto-glue) au lieu d'OpenSSL,
 # rien de natif à installer sous Windows ni dans l'image distroless. Version exacte (pré-version).
-webauthn-rs = { version = "=0.6.2", default-features = false, features = ["conditional-ui"] }
+webauthn-rs = { version = "=0.6.3", default-features = false, features = ["conditional-ui"] }
 
 [workspace.lints.rust]
 unsafe_code = "deny"

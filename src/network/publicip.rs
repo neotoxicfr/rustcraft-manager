@@ -53,7 +53,7 @@ pub struct Detector {
 
 impl Detector {
     pub fn new() -> Detector {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        crate::download::install_tls_provider();
         let client = reqwest::Client::builder()
             .https_only(true)
             .redirect(reqwest::redirect::Policy::none())
