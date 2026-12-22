@@ -6,10 +6,14 @@
 //! - routes : liste blanche et confinement, CSRF, vérification, enregistrement (empreinte,
 //!   analyseur, clés gérées, refus pendant un démarrage), historique et restauration.
 
+#[path = "outils/ports.rs"]
+mod ports;
+
 use axum::Router;
 use axum::body::Body;
 use axum::extract::ConnectInfo;
 use axum::http::{Method, Request, StatusCode};
+use ports::free_port;
 use rc_manager::config::Config;
 use rc_manager::configs::{check, entries};
 use rc_manager::db::Db;
@@ -135,10 +139,6 @@ fn tmp(name: &str) -> PathBuf {
     let _ = std::fs::remove_dir_all(&d);
     std::fs::create_dir_all(&d).unwrap();
     d
-}
-
-fn free_port() -> u16 {
-    std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port()
 }
 
 struct Client {
