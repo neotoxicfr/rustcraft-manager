@@ -4,10 +4,14 @@
 //! et reprise du gestionnaire ; routes : identifiants hostiles, CSRF, suppression (nom recopié
 //! puis ré-authentification), commande, EULA, thème, favoris.
 
+#[path = "outils/ports.rs"]
+mod ports;
+
 use axum::Router;
 use axum::body::Body;
 use axum::extract::ConnectInfo;
 use axum::http::{Method, Request, StatusCode};
+use ports::free_port;
 use rc_manager::config::Config;
 use rc_manager::db::Db;
 use rc_manager::paths::ServerId;
@@ -27,10 +31,6 @@ fn tmp(name: &str) -> PathBuf {
     let _ = std::fs::remove_dir_all(&d);
     std::fs::create_dir_all(&d).unwrap();
     d
-}
-
-fn free_port() -> u16 {
-    std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port()
 }
 
 /// Faux `java` copié sous son vrai nom (le gestionnaire n'accepte qu'un exécutable `java`).

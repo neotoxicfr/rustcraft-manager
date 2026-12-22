@@ -7,10 +7,14 @@
 //!   renommage, suppression du serveur, audit ;
 //! - sans jeton : enregistrements à créer à la main, rien d'écrit ailleurs.
 
+#[path = "outils/ports.rs"]
+mod ports;
+
 use axum::Router;
 use axum::body::Body;
 use axum::extract::{ConnectInfo, Path as AxPath, Query, State};
 use axum::http::{HeaderMap, Method, Request, StatusCode};
+use ports::free_port;
 use rc_manager::config::{ApiToken, Config};
 use rc_manager::db::Db;
 use rc_manager::network::cloudflare::Cloudflare;
@@ -38,10 +42,6 @@ fn tmp(name: &str) -> PathBuf {
     let _ = std::fs::remove_dir_all(&d);
     std::fs::create_dir_all(&d).unwrap();
     d
-}
-
-fn free_port() -> u16 {
-    std::net::TcpListener::bind("127.0.0.1:0").unwrap().local_addr().unwrap().port()
 }
 
 // ---------------------------------------------------------------------------------------------
