@@ -159,7 +159,7 @@ impl Cloudflare {
     /// Adresse de l'API remplacée (tests : faux Cloudflare en HTTP local).
     #[doc(hidden)]
     pub fn with_base(token: ApiToken, zone_id: &str, base: &str, https_only: bool) -> Cloudflare {
-        let _ = rustls::crypto::ring::default_provider().install_default();
+        crate::download::install_tls_provider();
         let client = reqwest::Client::builder()
             .https_only(https_only)
             .redirect(reqwest::redirect::Policy::none())
