@@ -20,7 +20,7 @@
 # Images de base épinglées par empreinte (index multi-architecture lu le 20/10/2026) : une
 # reconstruction ne change pas d'image en silence. Mettre les deux à jour ensemble, avec une
 # semaine de recul : docker buildx imagetools inspect <image:étiquette>
-FROM --platform=$BUILDPLATFORM rust:1.100-bookworm@sha256:1b9dc70890ec494e466c87f5ad41ad544bfb30ea6acc99a3e068c47a4ae3f23e AS tools
+FROM --platform=$BUILDPLATFORM rust:1.101-bookworm@sha256:2c873f08f668851095c2df73442a1a3097ba696d5a3ad46b05b52b69cf6b2e19 AS tools
 # Outils de l'interface, mêmes versions que sur le poste de développement.
 RUN rustup target add wasm32-unknown-unknown \
  && cargo install --locked trunk --version 0.21.14 \
